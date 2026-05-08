@@ -1,11 +1,13 @@
+version: "3.8"
+
 services:
 
-  #NODE WEB
+  # NODE WEB
   nodeweb-container:
     build:
       context: .
       dockerfile: docker/node-web/Dockerfile
-    env_file: 
+    env_file:
       - .env
       - .env.docker
     volumes:
@@ -14,15 +16,16 @@ services:
     depends_on:
       - postgres-container
     environment:
+      IS_DOCKER: "true"
       POSTGRES_HOST: postgres_host
       POSTGRES_PORT: 5432
     restart: unless-stopped
     networks:
       app-network:
         aliases:
-            - nodeweb_host
+          - nodeweb_host
 
-  #NGINX
+  # NGINX
   nginx-container:
     build:
       context: .
@@ -36,12 +39,12 @@ services:
     networks:
       - app-network
 
-  #POSTGRES
+  # POSTGRES
   postgres-container:
     image: postgres:18
     restart: unless-stopped
     env_file:
-      - ./.env
+      - .env
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
